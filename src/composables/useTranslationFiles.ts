@@ -252,12 +252,12 @@ export function useTranslationFiles() {
     }
   }
 
-  const readLocaleFiles = async () => {
+  const readLocaleFiles = async (presetPath?: string) => {
     isLoadingFiles.value = true
     tableData.value = []
     try {
       if (isTauri()) {
-        const selected = await dialogOpen({
+        const selected = presetPath ?? await dialogOpen({
           multiple: false,
           filters: [{ name: 'JSON', extensions: ['json'] }],
         })
@@ -276,6 +276,7 @@ export function useTranslationFiles() {
         localprefs.setLastTranslationDir(groupResult.dirPath)
         localprefs.setLastTranslationGroupPrefix(groupResult.groupPrefix)
         if (selectedLocale) localprefs.setPrimaryLang(selectedLocale)
+        localprefs.addSource(selectedPath)
         await applyGroupResult(groupResult)
       } else {
         if (!('showOpenFilePicker' in window)) {

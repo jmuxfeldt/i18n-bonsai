@@ -1,7 +1,8 @@
 <template lang="pug">
 .editor
   .toolbar
-    NButton(text @click="onSelectSource" :disabled="isLoadingFiles") Select Source
+    NDropdown(trigger="click" :options="sourceOptions" :disabled="isLoadingFiles" @select="onSourceSelect")
+      NButton(text :disabled="isLoadingFiles") Select Source ▾
     NButton(
       v-if="tableData.length > 0"
       text
@@ -212,7 +213,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, nextTick, h } from 'vue'
 
 type AutogrowEl = HTMLTextAreaElement & { _agResize?: () => void }
 
@@ -236,6 +237,7 @@ const vAutogrow = {
 import {
   NInput,
   NButton,
+  NDropdown,
   NModal,
   NCard,
   NProgress,
@@ -295,7 +297,33 @@ const cancelDiscard = () => {
   showDiscardDialog.value = false
   pendingDiscardAction = null
 }
-const onSelectSource = () => confirmIfDirty(readLocaleFiles)
+const NEW_SOURCE = '__new__'
+const sourceOptions = computed(() => [
+  ...localprefs.sources.map((path: string) => ({
+    key: path,
+    type: 'render' as const,
+    render: () => h('div', {
+      style: 'display:flex;align-items:center;gap:8px;padding:4px 12px;cursor:pointer;',
+      onClick: () => onSourceSelect(path),
+    }, [
+      h('span', { style: 'flex:1;white-space:nowrap;', title: path }, path),
+      h('i', {
+        class: 'mdi mdi-close',
+        title: 'Remove',
+        onClick: (e: MouseEvent) => {
+          e.stopPropagation()
+          localprefs.removeSource(path)
+        },
+      }),
+    ]),
+  })),
+  ...(localprefs.sources.length ? [{ key: 'd1', type: 'divider' as const }] : []),
+  { key: NEW_SOURCE, label: 'New Source' },
+])
+const onSourceSelect = (key: string) => {
+  if (key === NEW_SOURCE) confirmIfDirty(() => readLocaleFiles())
+  else confirmIfDirty(() => readLocaleFiles(key))
+}
 const onReload = () => confirmIfDirty(reloadTranslationFiles)
 const onClearDir = () => confirmIfDirty(clearSavedDirectory)
 

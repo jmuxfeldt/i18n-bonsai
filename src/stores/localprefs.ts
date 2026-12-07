@@ -7,6 +7,7 @@ interface LocalPrefs {
   translationModel: string
   projects: Project[]
   selectedProject: Project | null
+  sources: string[]
   lastTranslationDir: string
   lastTranslationGroupPrefix: string
   darkMode: boolean
@@ -26,6 +27,7 @@ export const useLocalprefs: StoreDefinition<"localprefs"> = defineStore(
       translationModel: localStorage.getItem('translationModel') || 'gpt-4o-mini',
       projects: [] as Project[],
       selectedProject: null as Project | null,
+      sources: [] as string[],
       lastTranslationDir: localStorage.getItem('lastTranslationDir') || '',
       lastTranslationGroupPrefix: localStorage.getItem('lastTranslationGroupPrefix') || '',
       darkMode: localStorage.getItem('darkMode') === 'true'
@@ -37,6 +39,14 @@ export const useLocalprefs: StoreDefinition<"localprefs"> = defineStore(
         if (this.selectedProject?.key === key) {
           this.selectedProject = null
         }
+      },
+
+      addSource(path: string) {
+        if (!this.sources.includes(path)) this.sources.push(path)
+      },
+
+      removeSource(path: string) {
+        this.sources = this.sources.filter((s) => s !== path)
       },
 
       setLastTranslationDir(path: string) {
