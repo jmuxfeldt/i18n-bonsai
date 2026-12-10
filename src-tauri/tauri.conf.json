@@ -40,7 +40,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_PUBLIC_KEY",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcwRkY5ODgwMUQ3MDYxQzEKUldUQllYQWRnSmovY0NRNy85NFU4SjZiZUpVVkJVLzJzdm9rS1VVZEpaWEUzOE5hWkVXd2dwTUQK",
       "endpoints": [
         "https://github.com/jmuxfeldt/i18n-bonsai/releases/latest/download/latest.json"
       ]
