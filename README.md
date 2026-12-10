@@ -7,6 +7,17 @@ A desktop app for editing i18n translation JSON files. Built with Tauri 2, Vue 3
 
 **[⬇ Download latest release](https://github.com/jmuxfeldt/i18n-bonsai/releases/latest)** · **[All releases](https://github.com/jmuxfeldt/i18n-bonsai/releases)**
 
+> [!IMPORTANT]
+> **macOS: "i18n Bonsai.app is damaged and can't be opened"**
+>
+> The app is not yet signed with an Apple Developer ID, so macOS flags downloaded copies. The app is not actually damaged. After copying it to `/Applications`, run this once in Terminal:
+>
+> ```bash
+> xattr -cr "/Applications/i18n Bonsai.app"
+> ```
+>
+> Then open it normally. Later in-app updates are not affected.
+
 - Load a directory of locale files (e.g. `en.json`, `de.json`, `fr.json`)
 - Edit translations in a side-by-side grid
 - Auto-translate missing entries via the OpenAI API
@@ -60,13 +71,6 @@ Opens at `http://localhost:3020`. "npm run dev" uses demo translation data only 
 ## Building
 
 ```bash
-# macOS (universal binary)
-npm run tauri:build -- --target universal-apple-darwin
-
-# macOS (native arch only)
-npm run tauri:build
-
-# Windows / Linux
 npm run tauri:build
 ```
 
@@ -75,8 +79,7 @@ Output is written to `src-tauri/target/release/bundle/`.
 
 ## Publishing a DMG on GitHub
 
-Build the app (see above). The DMG is written to `src-tauri/target/release/bundle/dmg/`
-(for a universal build: `src-tauri/target/universal-apple-darwin/release/bundle/dmg/`).
+Build the app (see above). The DMG is written to `src-tauri/target/release/bundle/dmg/`.
 
 ### Manually (in the browser)
 
