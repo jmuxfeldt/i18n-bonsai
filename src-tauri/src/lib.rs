@@ -18,6 +18,8 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         // Window close (Cmd-W / red traffic-light button): defer to the frontend.
         .on_window_event(move |window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {

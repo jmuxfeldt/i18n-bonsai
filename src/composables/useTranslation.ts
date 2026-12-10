@@ -2,11 +2,9 @@ import { ref } from 'vue'
 import { useLocalprefs } from '@/stores/localprefs'
 import { useTranslationFiles, globalContext, type TableRow } from './useTranslationFiles'
 
-export const OPENAI_MODELS = [
-  { value: "gpt-5.1", label: "GPT-5.1 (budget)" },
-  { value: "gpt-5.4", label: "GPT-5.4 (more expensive)" },
-  { value: "gpt-6.2-sol", label: "GPT-6.2 Sol (best translation)" },
-];
+export const OPENAI_MODELS: { value: string; label: string }[] = JSON.parse(
+  import.meta.env.VITE_OPENAI_MODELS || '[]',
+);
 
 // Only these models support response_format: { type: 'json_object' }
 const JSON_MODE_MODELS = new Set(['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'])

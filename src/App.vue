@@ -61,7 +61,7 @@ NConfigProvider(
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import {
   NConfigProvider,
@@ -74,6 +74,7 @@ import { isTauri } from '@tauri-apps/api/core'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { useLocalprefs } from './stores/localprefs'
 import LicenseModal from './components/LicenseModal.vue'
+import { checkForUpdate } from './composables/useUpdater'
 
 const localprefs = useLocalprefs()
 const router = useRouter()
@@ -157,6 +158,8 @@ const toggleDark = () => {
 }
 
 const showLicense = ref(false)
+
+onMounted(checkForUpdate)
 
 const openLink = async (url: string) => {
   if (isTauri()) {
