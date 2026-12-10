@@ -41,6 +41,10 @@
       | Please check the current prices before you decide on a model.
     NAlert.mt(type="warning" :show-icon="true")
       | API calls are billed to your OpenAI account at standard rates. Translating large files with many keys can incur costs, especially with stronger models.
+    template(v-if="isTauri()")
+      .field-label.mt Updates
+      div
+        NButton(:loading="checkingUpdate" @click="checkUpdates") Check for updates
 
 
 NModal(v-model:show="showResetDialog" :mask-closable="true" @keydown.enter="resetToDefault")
@@ -62,6 +66,8 @@ import {
   DEFAULT_GLOBAL_CONTEXT,
 } from "@/composables/useTranslationFiles";
 import { OPENAI_MODELS } from "@/composables/useTranslation";
+import { checkForUpdate } from "@/composables/useUpdater";
+import { isTauri } from "@tauri-apps/api/core";
 
 const localprefs = useLocalprefs();
 
@@ -69,6 +75,17 @@ const modelItems = OPENAI_MODELS;
 const showPassword = ref(false);
 const apiKey = ref(localprefs.chatGptApiKey);
 const showResetDialog = ref(false);
+
+const checkingUpdate = ref(false);
+
+const checkUpdates = async () => {
+  checkingUpdate.value = true;
+  try {
+    await checkForUpdate({ manual: true });
+  } finally {
+    checkingUpdate.value = false;
+  }
+};
 
 const saveApiKey = () => {
   localprefs.chatGptApiKey = apiKey.value;

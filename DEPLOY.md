@@ -1,6 +1,6 @@
 # Deploying a release
 
-Releases are built by GitHub Actions (Windows, Linux) and locally (macOS universal), then published together. The app updates itself on launch via `tauri-plugin-updater`, reading `latest.json` from the latest GitHub release.
+Releases are built by GitHub Actions (Windows, Linux) and locally (macOS Apple Silicon), then published together. The app updates itself on launch via `tauri-plugin-updater`, reading `latest.json` from the latest GitHub release.
 
 ## One-time setup
 
@@ -10,7 +10,7 @@ Releases are built by GitHub Actions (Windows, Linux) and locally (macOS univers
    ```
 2. Put the contents of `~/.tauri/bonsai.key.pub` into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`.
 3. Add GitHub repo secrets `TAURI_SIGNING_PRIVATE_KEY` (contents of the `.key` file) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Both must be passed as `env` to the `tauri-action` step in `.github/workflows/build-windows.yml`.
-4. For macOS builds: `rustup target add aarch64-apple-darwin x86_64-apple-darwin` and install the `gh` CLI (`gh auth login`).
+4. For macOS builds: `rustup target add aarch64-apple-darwin` and install the `gh` CLI (`gh auth login`).
 
 ## Release steps
 
@@ -27,7 +27,7 @@ Releases are built by GitHub Actions (Windows, Linux) and locally (macOS univers
    export TAURI_SIGNING_PRIVATE_KEY_PASSWORD="..."
    npm run release:mac
    ```
-   This runs a universal build, uploads the `.dmg` and updater tarball, and adds the `darwin-aarch64` / `darwin-x86_64` entries to `latest.json`.
+   This builds for Apple Silicon only, uploads the `.dmg` and updater tarball, and adds the `darwin-aarch64` entry to `latest.json`. Intel Macs are not supported.
 5. Publish the draft:
    ```bash
    npm run release:publish

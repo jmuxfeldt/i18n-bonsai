@@ -3,19 +3,30 @@ import { ask, message } from '@tauri-apps/plugin-dialog'
 import { check, type Update } from '@tauri-apps/plugin-updater'
 import { relaunch } from '@tauri-apps/plugin-process'
 
-/** Checks for a new release on launch; prompts to install and relaunch. */
-export async function checkForUpdate() {
-  if (!isTauri() || import.meta.env.DEV) return
+/**
+ * Checks for a new release; prompts to install and relaunch.
+ * On launch it stays silent unless an update exists; with `manual` it also
+ * reports "up to date" and check errors.
+ */
+export async function checkForUpdate({ manual = false } = {}) {
+  if (!isTauri()) return
+  if (import.meta.env.DEV) {
+    if (manual) await message('Updates are disabled in dev mode.', { title: 'Update', kind: 'info' })
+    return
+  }
 
   let update: Update | null
   try {
     update = await check()
   } catch (e) {
-    // Offline or endpoint unavailable: stay silent on launch.
     console.error('Update check failed:', e)
+    if (manual) await message(`Update check failed: ${e}`, { title: 'Update', kind: 'error' })
     return
   }
-  if (!update) return
+  if (!update) {
+    if (manual) await message('You are using the latest version.', { title: 'Update', kind: 'info' })
+    return
+  }
 
   const notes = update.body ? `\n\n${update.body}` : ''
   const confirmed = await ask(

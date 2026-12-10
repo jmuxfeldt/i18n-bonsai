@@ -61,7 +61,7 @@ NConfigProvider(
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import {
   NConfigProvider,
@@ -71,14 +71,18 @@ import {
   type GlobalThemeOverrides,
 } from 'naive-ui'
 import { isTauri } from '@tauri-apps/api/core'
+import { emit, listen } from '@tauri-apps/api/event'
+import { ask } from '@tauri-apps/plugin-dialog'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { useLocalprefs } from './stores/localprefs'
 import LicenseModal from './components/LicenseModal.vue'
 import { checkForUpdate } from './composables/useUpdater'
+import { useTranslationFiles } from './composables/useTranslationFiles'
 
 const localprefs = useLocalprefs()
 const router = useRouter()
 const route = useRoute()
+const { isDirty } = useTranslationFiles()
 
 const isDark = computed(() => localprefs.darkMode)
 
@@ -159,7 +163,29 @@ const toggleDark = () => {
 
 const showLicense = ref(false)
 
-onMounted(checkForUpdate)
+// The editor handles close/quit requests itself (it owns the discard dialog).
+// While it isn't mounted (e.g. on Settings), handle them here instead.
+let unlistenClose: (() => void) | undefined
+
+onMounted(async () => {
+  checkForUpdate()
+  if (!isTauri()) return
+  unlistenClose = await listen('app-close-requested', async () => {
+    if (route.name === 'editor') return
+    if (isDirty.value) {
+      const discard = await ask('You have unsaved changes. Quit and discard them?', {
+        title: 'Unsaved changes',
+        kind: 'warning',
+        okLabel: 'Discard',
+        cancelLabel: 'Cancel',
+      })
+      if (!discard) return
+    }
+    void emit('confirm-exit')
+  })
+})
+
+onUnmounted(() => unlistenClose?.())
 
 const openLink = async (url: string) => {
   if (isTauri()) {
