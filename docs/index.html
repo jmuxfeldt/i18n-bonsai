@@ -35,7 +35,7 @@
     }
   </script>
   <style>
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     .step-number {
       background: linear-gradient(135deg, #2D6A4F, #4db07e);
       color: white;
@@ -65,27 +65,27 @@
     .nav-link:hover::after { width: 100%; }
   </style>
 </head>
-<body class="font-sans text-gray-800 bg-white">
+<body class="font-sans text-gray-200 bg-[#191919]">
 
   <!-- ── Navigation ───────────────────────────────────────── -->
-  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100 shadow-sm">
+  <nav class="sticky top-0 z-50 bg-[#191919]/90 backdrop-blur border-b border-white/10 shadow-sm">
     <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-2.5 group">
         <img src="logo.svg" alt="i18n Bonsai logo" class="w-9 h-9" />
         <div class="leading-tight">
-          <div class="font-semibold text-gray-900 text-sm">i18n Bonsai</div>
-          <div class="text-[0.65rem] text-gray-400 italic">tending your i18n files</div>
+          <div class="font-semibold text-gray-100 text-sm">i18n Bonsai</div>
+          <div class="text-[0.65rem] text-gray-500 italic">tending your i18n files</div>
         </div>
       </a>
 
       <!-- Desktop links -->
-      <div class="hidden md:flex items-center gap-6 text-sm text-gray-600">
-        <a href="#features" class="nav-link hover:text-bonsai-500 transition-colors">Features</a>
-        <a href="#how-it-works" class="nav-link hover:text-bonsai-500 transition-colors">How it works</a>
-        <a href="#docs" class="nav-link hover:text-bonsai-500 transition-colors">Docs</a>
-        <a href="#doc-troubleshooting" class="nav-link hover:text-bonsai-500 transition-colors">Troubleshooting</a>
-        <a href="#support" class="nav-link hover:text-bonsai-500 transition-colors">Donate</a>
-        <a href="https://github.com/jmuxfeldt/i18n-bonsai/releases" target="_blank" class="nav-link hover:text-bonsai-500 transition-colors">Releases</a>
+      <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+        <a href="#features" class="nav-link hover:text-bonsai-300 transition-colors">Features</a>
+        <a href="#how-it-works" class="nav-link hover:text-bonsai-300 transition-colors">How it works</a>
+        <a href="#docs" class="nav-link hover:text-bonsai-300 transition-colors">Docs</a>
+        <a href="#doc-troubleshooting" class="nav-link hover:text-bonsai-300 transition-colors">Troubleshooting</a>
+        <a href="#support" class="nav-link hover:text-bonsai-300 transition-colors">Donate</a>
+        <a href="https://github.com/jmuxfeldt/i18n-bonsai/releases" target="_blank" class="nav-link hover:text-bonsai-300 transition-colors">Releases</a>
         <a href="https://github.com/jmuxfeldt/i18n-bonsai" target="_blank"
            class="flex items-center gap-1.5 bg-bonsai-500 text-white px-3 py-1.5 rounded-md text-xs font-medium hover:bg-bonsai-600 transition-colors">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -97,7 +97,7 @@
 
       <!-- Hamburger button (mobile) -->
       <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"
-              class="md:hidden p-2 rounded-md text-gray-600 hover:text-bonsai-500 hover:bg-bonsai-50 transition-colors">
+              class="md:hidden p-2 rounded-md text-gray-400 hover:text-bonsai-300 hover:bg-bonsai-500/10 transition-colors">
         <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -108,14 +108,14 @@
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white/95 px-6 py-4 space-y-1 text-sm text-gray-600">
-      <a href="#features"          class="block py-2 hover:text-bonsai-500 transition-colors" onclick="closeMobileMenu()">Features</a>
-      <a href="#how-it-works"      class="block py-2 hover:text-bonsai-500 transition-colors" onclick="closeMobileMenu()">How it works</a>
-      <a href="#docs"              class="block py-2 hover:text-bonsai-500 transition-colors" onclick="closeMobileMenu()">Docs</a>
-      <a href="#doc-troubleshooting" class="block py-2 hover:text-bonsai-500 transition-colors" onclick="closeMobileMenu()">Troubleshooting</a>
-      <a href="#support"           class="block py-2 hover:text-bonsai-500 transition-colors" onclick="closeMobileMenu()">Donate</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#191919]/95 px-6 py-4 space-y-1 text-sm text-gray-400">
+      <a href="#features"          class="block py-2 hover:text-bonsai-300 transition-colors" onclick="closeMobileMenu()">Features</a>
+      <a href="#how-it-works"      class="block py-2 hover:text-bonsai-300 transition-colors" onclick="closeMobileMenu()">How it works</a>
+      <a href="#docs"              class="block py-2 hover:text-bonsai-300 transition-colors" onclick="closeMobileMenu()">Docs</a>
+      <a href="#doc-troubleshooting" class="block py-2 hover:text-bonsai-300 transition-colors" onclick="closeMobileMenu()">Troubleshooting</a>
+      <a href="#support"           class="block py-2 hover:text-bonsai-300 transition-colors" onclick="closeMobileMenu()">Donate</a>
       <a href="https://github.com/jmuxfeldt/i18n-bonsai/releases" target="_blank"
-         class="block py-2 hover:text-bonsai-500 transition-colors">Releases</a>
+         class="block py-2 hover:text-bonsai-300 transition-colors">Releases</a>
       <a href="https://github.com/jmuxfeldt/i18n-bonsai" target="_blank"
          class="inline-flex items-center gap-1.5 mt-2 bg-bonsai-500 text-white px-3 py-2 rounded-md text-xs font-medium hover:bg-bonsai-600 transition-colors">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -148,14 +148,14 @@
   </script>
 
   <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section id="top" class="bg-gradient-to-b from-bonsai-50 to-white pt-20 pb-16 px-6">
+  <section id="top" class="bg-gradient-to-b from-bonsai-500/10 to-[#191919] pt-20 pb-16 px-6">
     <div class="max-w-5xl mx-auto text-center">
       <img src="logo.svg" alt="i18n Bonsai" class="w-24 h-24 mx-auto mb-6 drop-shadow-md" />
-      <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
-        i18n <span class="text-bonsai-500">Bonsai</span>
+      <h1 class="text-4xl sm:text-5xl font-bold text-gray-100 mb-4 tracking-tight">
+        i18n <span class="text-bonsai-400">Bonsai</span>
       </h1>
-      <p class="text-xl text-gray-500 italic mb-6 font-light">tending your i18n files</p>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+      <p class="text-xl text-gray-400 italic mb-6 font-light">tending your i18n files</p>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
         A desktop app for editing and AI-translating your JSON localisation files.
         See all your locales side-by-side, translate missing strings with one click,
         and keep translator context right next to each key.
@@ -169,11 +169,11 @@
           </svg>
         </a>
         <a href="#how-it-works"
-           class="inline-flex items-center gap-2 border border-bonsai-300 text-bonsai-600 px-6 py-3 rounded-lg font-semibold hover:bg-bonsai-50 transition-colors">
+           class="inline-flex items-center gap-2 border border-bonsai-500/60 text-bonsai-300 px-6 py-3 rounded-lg font-semibold hover:bg-bonsai-500/10 transition-colors">
           See how it works
         </a>
         <a href="https://github.com/jmuxfeldt/i18n-bonsai/releases/latest" target="_blank"
-           class="inline-flex items-center gap-2 border border-gray-200 text-gray-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+           class="inline-flex items-center gap-2 border border-white/20 text-gray-400 px-6 py-3 rounded-lg font-semibold hover:bg-white/5 transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
@@ -184,93 +184,93 @@
   </section>
 
   <!-- ── Hero screenshot ───────────────────────────────────── -->
-  <section class="max-w-5xl mx-auto px-6 -mt-2 mb-16">
+  <section class="max-w-6xl mx-auto px-6 -mt-2 mb-16">
     <div class="rounded-xl shadow-lg overflow-hidden">
-      <img src="ScreenshotMain.jpg" alt="i18n Bonsai main translation editor" class="w-full h-auto block" />
+      <img src="ScreenshotMain.png" alt="i18n Bonsai main translation editor" class="w-full h-auto block" />
     </div>
   </section>
 
   <!-- ── Features ─────────────────────────────────────────── -->
   <section id="features" class="max-w-5xl mx-auto px-6 py-16">
-    <h2 class="text-3xl font-bold text-center text-gray-900 mb-3">Features</h2>
-    <p class="text-center text-gray-500 mb-12">Everything you need to keep your translations tidy</p>
+    <h2 class="text-3xl font-bold text-center text-gray-100 mb-3">Features</h2>
+    <p class="text-center text-gray-400 mb-12">Everything you need to keep your translations tidy</p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M3 10h18M3 14h18M10 3v18M14 3v18"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">Side-by-side grid</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
+        <h3 class="font-semibold text-gray-100 mb-2">Side-by-side grid</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
           All locales displayed in a single scrollable grid. Spot missing translations instantly and edit any cell inline.
         </p>
       </div>
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">AI translation</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
+        <h3 class="font-semibold text-gray-100 mb-2">AI translation</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
           Translate missing strings with one click using OpenAI GPT. Fill an entire locale column or just a single row.
         </p>
       </div>
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">File groups</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
-          Open any file in a group and all sibling locale files load automatically — <code class="bg-gray-100 px-1 rounded text-xs">admin.en.json</code>, <code class="bg-gray-100 px-1 rounded text-xs">admin.de.json</code>, etc.
+        <h3 class="font-semibold text-gray-100 mb-2">File groups</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Open any file in a group and all sibling locale files load automatically — <code class="bg-white/10 px-1 rounded text-xs">admin.en.json</code>, <code class="bg-white/10 px-1 rounded text-xs">admin.de.json</code>, etc.
         </p>
       </div>
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">Per-key context</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
-          Add translator hints to any key via a <code class="bg-gray-100 px-1 rounded text-xs">context.json</code> sidecar file. Context is sent to the AI to improve translation quality.
+        <h3 class="font-semibold text-gray-100 mb-2">Per-key context</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Add translator hints to any key via a <code class="bg-white/10 px-1 rounded text-xs">context.json</code> sidecar file. Context is sent to the AI to improve translation quality.
         </p>
       </div>
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">Search &amp; filter</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
+        <h3 class="font-semibold text-gray-100 mb-2">Search &amp; filter</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
           Full-text search across keys and values. Toggle a "show untranslated only" filter to focus on what still needs work.
         </p>
       </div>
 
-      <div class="rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
-        <div class="w-10 h-10 rounded-lg bg-bonsai-100 flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-bonsai-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="rounded-xl border border-white/10 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-10 h-10 rounded-lg bg-bonsai-500/20 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-bonsai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </div>
-        <h3 class="font-semibold text-gray-900 mb-2">Dark mode</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">
+        <h3 class="font-semibold text-gray-100 mb-2">Dark mode</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
           Full dark/light theme support. Your preference is saved automatically between sessions.
         </p>
       </div>
@@ -279,19 +279,19 @@
   </section>
 
   <!-- ── How it works ──────────────────────────────────────── -->
-  <section id="how-it-works" class="bg-bonsai-50 py-16 px-6">
+  <section id="how-it-works" class="bg-bonsai-500/10 py-16 px-6">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-center text-gray-900 mb-3">How it works</h2>
-      <p class="text-center text-gray-500 mb-12">From zero to translated in three steps</p>
+      <h2 class="text-3xl font-bold text-center text-gray-100 mb-3">How it works</h2>
+      <p class="text-center text-gray-400 mb-12">From zero to translated in three steps</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <div class="text-center">
           <div class="flex items-center justify-center gap-2 mb-2">
             <div class="step-number">1</div>
-            <h3 class="font-semibold text-gray-900">Open your files</h3>
+            <h3 class="font-semibold text-gray-100">Open your files</h3>
           </div>
-          <p class="text-sm text-gray-500 leading-relaxed">
+          <p class="text-sm text-gray-400 leading-relaxed">
             Click <strong>Select Source</strong> and pick any locale file. All related locale files in the same directory load automatically.
           </p>
         </div>
@@ -299,9 +299,9 @@
         <div class="text-center">
           <div class="flex items-center justify-center gap-2 mb-2">
             <div class="step-number">2</div>
-            <h3 class="font-semibold text-gray-900">Edit &amp; translate</h3>
+            <h3 class="font-semibold text-gray-100">Edit &amp; translate</h3>
           </div>
-          <p class="text-sm text-gray-500 leading-relaxed">
+          <p class="text-sm text-gray-400 leading-relaxed">
             Edit cells directly in the grid, or click <strong>Translate ↓</strong>
             on any column to fill all missing translations with AI.
           </p>
@@ -310,9 +310,9 @@
         <div class="text-center">
           <div class="flex items-center justify-center gap-2 mb-2">
             <div class="step-number">3</div>
-            <h3 class="font-semibold text-gray-900">Save all locales</h3>
+            <h3 class="font-semibold text-gray-100">Save all locales</h3>
           </div>
-          <p class="text-sm text-gray-500 leading-relaxed">
+          <p class="text-sm text-gray-400 leading-relaxed">
             Click <strong>Save All Locales</strong> to write every locale file back to disk in one shot.
           </p>
         </div>
@@ -323,52 +323,52 @@
 
   <!-- ── Support ───────────────────────────────────────────── -->
   <section id="support" class="max-w-5xl mx-auto px-6 py-16">
-    <div class="rounded-2xl bg-gradient-to-br from-bonsai-50 to-white border border-bonsai-100 shadow-sm p-10 text-center">
-      <div class="w-12 h-12 rounded-xl bg-bonsai-100 flex items-center justify-center mx-auto mb-5">
-        <svg class="w-6 h-6 text-bonsai-500" fill="currentColor" viewBox="0 0 24 24">
+    <div class="rounded-2xl bg-gradient-to-br from-bonsai-500/10 to-[#191919] border border-bonsai-500/30 shadow-sm p-10 text-center">
+      <div class="w-12 h-12 rounded-xl bg-bonsai-500/20 flex items-center justify-center mx-auto mb-5">
+        <svg class="w-6 h-6 text-bonsai-400" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
       </div>
-      <h2 class="text-3xl font-bold text-gray-900 mb-3">Support this project</h2>
-      <p class="text-gray-600 max-w-2xl mx-auto mb-4 leading-relaxed">
+      <h2 class="text-3xl font-bold text-gray-100 mb-3">Support this project</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed">
         i18n Bonsai is free and open source, built and maintained in my spare time.
         So if this app saves you time, or you'd simply like to see it keep growing,
         please consider chipping in toward its continued development. Every contribution,
         however small, means a lot.
       </p>
-      <p class="text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+      <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
         I'm also <strong>available for hire</strong> — if you'd like help with a project,
         feel free to
-        <a href="https://www.glyph.de" target="_blank" class="text-bonsai-600 font-medium hover:text-bonsai-500 underline">get in touch</a>.
+        <a href="https://www.glyph.de" target="_blank" class="text-bonsai-300 font-medium hover:text-bonsai-300 underline">get in touch</a>.
       </p>
       <div class="flex justify-center">
         <script src="https://liberapay.com/jmuxf/widgets/button.js"></script>
         <noscript><a href="https://liberapay.com/jmuxf/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a></noscript>
       </div>
       <p>I am happy to consider feature requests!</p>
-      <p class="text-sm text-gray-400 mt-6">Thank you! 🙏</p>
+      <p class="text-sm text-gray-500 mt-6">Thank you! 🙏</p>
     </div>
   </section>
 
   <!-- ── Docs ──────────────────────────────────────────────── -->
   <section id="docs" class="max-w-5xl mx-auto px-6 py-16">
-    <h2 class="text-3xl font-bold text-center text-gray-900 mb-3">Documentation</h2>
-    <p class="text-center text-gray-500 mb-12">Everything you need to know</p>
+    <h2 class="text-3xl font-bold text-center text-gray-100 mb-3">Documentation</h2>
+    <p class="text-center text-gray-400 mb-12">Everything you need to know</p>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
       <!-- Sidebar nav -->
       <aside class="hidden lg:block">
         <nav class="sticky top-20 space-y-1 text-sm">
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">On this page</p>
-          <a href="#doc-setup" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Setup</a>
-          <a href="#doc-opening" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Opening files</a>
-          <a href="#doc-editing" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Editing translations</a>
-          <a href="#doc-ai" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">AI translation</a>
-          <a href="#doc-context" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Context hints</a>
-          <a href="#doc-naming" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">File naming</a>
-          <a href="#doc-settings" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Settings</a>
-          <a href="#doc-troubleshooting" class="block py-1.5 px-3 rounded-md text-gray-600 hover:bg-bonsai-50 hover:text-bonsai-600 transition-colors">Troubleshooting</a>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">On this page</p>
+          <a href="#doc-setup" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Setup</a>
+          <a href="#doc-opening" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Opening files</a>
+          <a href="#doc-editing" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Editing translations</a>
+          <a href="#doc-ai" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">AI translation</a>
+          <a href="#doc-context" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Context hints</a>
+          <a href="#doc-naming" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">File naming</a>
+          <a href="#doc-settings" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Settings</a>
+          <a href="#doc-troubleshooting" class="block py-1.5 px-3 rounded-md text-gray-400 hover:bg-bonsai-500/10 hover:text-bonsai-600 transition-colors">Troubleshooting</a>
         </nav>
       </aside>
 
@@ -376,11 +376,11 @@
       <div class="lg:col-span-3 space-y-12">
 
         <div id="doc-setup">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Setup
           </h3>
-          <div class="prose prose-sm max-w-none text-gray-600 space-y-3">
+          <div class="prose prose-sm max-w-none text-gray-400 space-y-3">
             <p>Download the latest release for your platform from the GitLab releases page. i18n Bonsai runs as a standalone desktop app — no installation of Node.js or other runtimes required.</p>
             <p>On first launch, go to <strong>Settings</strong> (the cog icon) and enter your <strong>OpenAI API key</strong>. This is only required if you want to use AI translation. The key is stored locally in your browser/app preferences and never sent anywhere other than OpenAI.</p>
             <p>You can also set a <strong>global context</strong> — a free-text description of your app that is included in every translation prompt to improve quality. The primary language is determined automatically from the locale file you open.</p>
@@ -388,14 +388,14 @@
         </div>
 
         <div id="doc-opening">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Opening files
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
             <p>Click <strong>Select Source</strong> to open a file picker. Choose any one of your locale JSON files — i18n Bonsai automatically loads all other locale files in the same directory alongside it.</p>
-            <p>For example, selecting <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">en.json</code> will also load <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">de.json</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">zh-CN.json</code>, and any other locale files present in that directory.</p>
-            <div class="bg-bonsai-50 border border-bonsai-200 rounded-lg p-3 text-bonsai-700 flex items-start gap-2">
+            <p>For example, selecting <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">en.json</code> will also load <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">de.json</code>, <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">zh-CN.json</code>, and any other locale files present in that directory.</p>
+            <div class="bg-bonsai-500/10 border border-bonsai-500/40 rounded-lg p-3 text-bonsai-200 flex items-start gap-2">
               <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
@@ -405,33 +405,33 @@
         </div>
 
         <div id="doc-editing">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Editing translations
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
             <p>Click any cell in the grid to edit its value. The primary language column is displayed for reference.</p>
-            <div class="rounded-lg border border-gray-100 overflow-hidden">
+            <div class="rounded-lg border border-white/10 overflow-hidden">
               <table class="w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 font-medium">
+                <thead class="bg-white/5 text-gray-400 font-medium">
                   <tr>
                     <th class="px-3 py-2 text-left">Action</th>
                     <th class="px-3 py-2 text-left">Where</th>
                     <th class="px-3 py-2 text-left">Effect</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-50">
+                <tbody class="divide-y divide-white/5">
                   <tr>
                     <td class="px-3 py-2 font-medium">Translate Lang ↓</td>
                     <td class="px-3 py-2">Column header</td>
                     <td class="px-3 py-2">AI-fills all empty cells in that locale</td>
                   </tr>
-                  <tr class="bg-gray-50/50">
+                  <tr class="bg-white/[0.03]">
                     <td class="px-3 py-2 font-medium">Translate Row</td>
                     <td class="px-3 py-2">Row action menu</td>
                     <td class="px-3 py-2">Retranslates all non-primary locales for that key</td>
                   </tr>
-                  <tr class="bg-gray-50/50">
+                  <tr class="bg-white/[0.03]">
                     <td class="px-3 py-2 font-medium">Translate Item</td>
                     <td class="px-3 py-2">Item action button</td>
                     <td class="px-3 py-2">Retranslates individual item for that key</td>
@@ -446,7 +446,7 @@
                     <td class="px-3 py-2">Row action menu</td>
                     <td class="px-3 py-2">Adds a new i18n key and a (optional) translation context</td>
                   </tr>
-                  <tr class="bg-gray-50/50">
+                  <tr class="bg-white/[0.03]">
                     <td class="px-3 py-2 font-medium">Filter untranslated</td>
                     <td class="px-3 py-2">Toolbar icon</td>
                     <td class="px-3 py-2">Shows only rows with at least one empty value</td>
@@ -459,11 +459,11 @@
         </div>
 
         <div id="doc-ai">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             AI translation
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
             <p>i18n Bonsai calls the OpenAI Chat Completions API directly from the app. You choose the model in Settings (GPT-4o is the default).</p>
             <p>Each translation request sends:</p>
             <ul class="list-disc list-inside space-y-1 pl-2">
@@ -473,56 +473,56 @@
               <li>The source string to translate</li>
             </ul>
             <p>The <strong>Translate ↓</strong> button in the column header fills only <em>empty</em> cells — it never overwrites existing translations. Use the per-row translate button to force a re-translation of all locales for a specific key.</p>
-            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-amber-800">
+            <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 text-amber-200">
               <strong>Note:</strong> API calls are billed to your OpenAI account at standard rates. Translating large files with many keys can incur costs, especially with stronger models.
             </div>
           </div>
         </div>
 
         <div id="doc-context">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Context hints
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
-            <p>For each translation key you can store a short hint that helps the AI understand what the string is used for. These hints are kept in a special <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">context.json</code> file that i18n Bonsai creates and manages automatically alongside your locale files.</p>
-            <p>When you translate a key, the per-key context from <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">context.json</code> is included in the prompt sent to the AI, improving translation accuracy for ambiguous or UI-specific strings.</p>
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
+            <p>For each translation key you can store a short hint that helps the AI understand what the string is used for. These hints are kept in a special <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">context.json</code> file that i18n Bonsai creates and manages automatically alongside your locale files.</p>
+            <p>When you translate a key, the per-key context from <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">context.json</code> is included in the prompt sent to the AI, improving translation accuracy for ambiguous or UI-specific strings.</p>
           </div>
         </div>
 
         <div id="doc-naming">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             File naming convention
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
-            <p>Locale files are named using the locale code as the filename: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">en.json</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">de.json</code>, <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">zh-CN.json</code>, etc. All locale files live in the same directory.</p>
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
+            <p>Locale files are named using the locale code as the filename: <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">en.json</code>, <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">de.json</code>, <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">zh-CN.json</code>, etc. All locale files live in the same directory.</p>
             <p>Source or translation files must contain at least {}.</p>
-            <p>The only special file is <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">context.json</code>, which holds per-key translator hints and is handled separately by i18n Bonsai — it is not treated as a locale.</p>
+            <p>The only special file is <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">context.json</code>, which holds per-key translator hints and is handled separately by i18n Bonsai — it is not treated as a locale.</p>
           </div>
         </div>
 
         <div id="doc-settings">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Settings
           </h3>
-          <div class="text-gray-600 space-y-3 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-3 text-sm leading-relaxed">
             <p>Open Settings via the cog icon in the top-right corner.</p>
-            <div class="rounded-lg border border-gray-100 overflow-hidden">
+            <div class="rounded-lg border border-white/10 overflow-hidden">
               <table class="w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 font-medium">
+                <thead class="bg-white/5 text-gray-400 font-medium">
                   <tr>
                     <th class="px-3 py-2 text-left">Setting</th>
                     <th class="px-3 py-2 text-left">Description</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-50">
+                <tbody class="divide-y divide-white/5">
                   <tr>
                     <td class="px-3 py-2 font-medium">ChatGPT API Key</td>
                     <td class="px-3 py-2">Your OpenAI API key. Stored locally, never transmitted except to OpenAI.</td>
                   </tr>
-                  <tr class="bg-gray-50/50">
+                  <tr class="bg-white/[0.03]">
                     <td class="px-3 py-2 font-medium">Translation Model</td>
                     <td class="px-3 py-2">The OpenAI model to use for translations (e.g. gpt-4o, gpt-4-turbo).</td>
                   </tr>
@@ -537,35 +537,35 @@
         </div>
 
         <div id="doc-troubleshooting">
-          <h3 class="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <h3 class="text-xl font-bold text-gray-100 mb-1 flex items-center gap-2">
             <span class="w-1 h-5 bg-bonsai-400 rounded-full inline-block"></span>
             Troubleshooting
           </h3>
-          <div class="text-gray-600 space-y-6 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-6 text-sm leading-relaxed">
 
             <div>
 
             <p><br>Source or translation files must contain at least {}<br><br></p>
             </div>
           </div>
-          <div class="text-gray-600 space-y-6 text-sm leading-relaxed">
+          <div class="text-gray-400 space-y-6 text-sm leading-relaxed">
 
             <div>
-              <h4 class="font-semibold text-gray-800 mb-1">A locale column is missing</h4>
-              <p>If a locale file exists on disk but does not appear as a column after loading, the file is likely empty. i18n Bonsai automatically loads empty locale files and adds them to the grid with no translations. If the column still does not appear, verify that the file name follows the expected naming convention (e.g. <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">de.json</code> for the <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">de</code> locale).</p>
+              <h4 class="font-semibold text-gray-200 mb-1">A locale column is missing</h4>
+              <p>If a locale file exists on disk but does not appear as a column after loading, the file is likely empty. i18n Bonsai automatically loads empty locale files and adds them to the grid with no translations. If the column still does not appear, verify that the file name follows the expected naming convention (e.g. <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">de.json</code> for the <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">de</code> locale).</p>
             </div>
 
             <div>
-              <h4 class="font-semibold text-gray-800 mb-1">A locale file is silently ignored</h4>
+              <h4 class="font-semibold text-gray-200 mb-1">A locale file is silently ignored</h4>
               <p>i18n Bonsai requires all JSON files to be well-formed. A file that contains invalid JSON (for example a missing closing brace, a trailing comma, or other syntax errors) is silently skipped during load — it will not appear as a column and its contents will not be loaded.</p>
-              <div class="bg-red-50 border border-red-200 rounded-lg p-3 text-red-800 mt-2">
+              <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-red-200 mt-2">
                 <strong>Fix:</strong> Open the offending file in a text editor or JSON validator, correct the syntax, and reload the source in i18n Bonsai.
               </div>
             </div>
 
             <div>
-              <h4 class="font-semibold text-gray-800 mb-1">The grid is empty after opening a directory</h4>
-              <p>This happens when the primary language file (determined by the file you selected) is empty or could not be read. i18n Bonsai will seed the grid with a placeholder <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">newKey</code> row so you can start adding content. If you intended to load existing translations, make sure the file you selected contains valid JSON.</p>
+              <h4 class="font-semibold text-gray-200 mb-1">The grid is empty after opening a directory</h4>
+              <p>This happens when the primary language file (determined by the file you selected) is empty or could not be read. i18n Bonsai will seed the grid with a placeholder <code class="bg-white/10 px-1.5 py-0.5 rounded text-xs">newKey</code> row so you can start adding content. If you intended to load existing translations, make sure the file you selected contains valid JSON.</p>
             </div>
 
           </div>
@@ -576,21 +576,21 @@
   </section>
 
   <!-- ── Footer ────────────────────────────────────────────── -->
-  <footer class="border-t border-gray-100 bg-gray-50 py-10 px-6 mt-8">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+  <footer class="border-t border-white/10 bg-white/5 py-10 px-6 mt-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
       <div class="flex items-center gap-2.5">
         <img src="logo.svg" alt="" class="w-6 h-6 opacity-60" />
         <span>i18n Bonsai</span>
-        <a href="https://www.glyph.de" target="_blank" class="hover:text-bonsai-500 transition-colors">© 2026 Jost Muxfeldt</a>
+        <a href="https://www.glyph.de" target="_blank" class="hover:text-bonsai-300 transition-colors">© 2026 Jost Muxfeldt</a>
       </div>
       <div class="flex items-center gap-4">
         <a href="https://github.com/jmuxfeldt/i18n-bonsai" target="_blank"
-           class="hover:text-bonsai-500 transition-colors">GitHub</a>
+           class="hover:text-bonsai-300 transition-colors">GitHub</a>
         <a href="https://github.com/jmuxfeldt/i18n-bonsai/releases" target="_blank"
-           class="hover:text-bonsai-500 transition-colors">Releases</a>
-        <a href="#docs" class="hover:text-bonsai-500 transition-colors">Docs</a>
+           class="hover:text-bonsai-300 transition-colors">Releases</a>
+        <a href="#docs" class="hover:text-bonsai-300 transition-colors">Docs</a>
         <a href="https://github.com/jmuxfeldt/i18n-bonsai/blob/main/LICENSE" target="_blank"
-           class="hover:text-bonsai-500 transition-colors">MIT License</a>
+           class="hover:text-bonsai-300 transition-colors">MIT License</a>
       </div>
       <div>Built with Rust • Tauri · Vue 3 · Native UI </div>
     </div>
