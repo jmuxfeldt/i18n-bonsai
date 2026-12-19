@@ -264,6 +264,7 @@ const {
   isDirty,
   unflattenObject,
   init,
+  loadDevTestData,
   readLocaleFiles,
   reloadTranslationFiles,
   clearSavedDirectory,
@@ -298,7 +299,9 @@ const cancelDiscard = () => {
   pendingDiscardAction = null
 }
 const NEW_SOURCE = '__new__'
+const TEST_DATA = '__testData__'
 const sourceOptions = computed(() => [
+  { key: TEST_DATA, label: 'testData' },
   ...localprefs.sources.map((path: string) => ({
     key: path,
     type: 'render' as const,
@@ -317,11 +320,13 @@ const sourceOptions = computed(() => [
       }),
     ]),
   })),
-  ...(localprefs.sources.length ? [{ key: 'd1', type: 'divider' as const }] : []),
+  { key: 'd1', type: 'divider' as const },
+  ...(localprefs.sources.length ? [{ key: 'd2', type: 'divider' as const }] : []),
   { key: NEW_SOURCE, label: 'New Source' },
 ])
 const onSourceSelect = (key: string) => {
-  if (key === NEW_SOURCE) confirmIfDirty(() => readLocaleFiles())
+  if (key === TEST_DATA) confirmIfDirty(loadDevTestData)
+  else if (key === NEW_SOURCE) confirmIfDirty(() => readLocaleFiles())
   else confirmIfDirty(() => readLocaleFiles(key))
 }
 const onReload = () => confirmIfDirty(reloadTranslationFiles)

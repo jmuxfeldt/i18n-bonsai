@@ -437,6 +437,7 @@ export function useTranslationFiles() {
     isTauri,
     unflattenObject,
     init,
+    loadDevTestData,
     readLocaleFiles,
     reloadTranslationFiles,
     clearSavedDirectory,

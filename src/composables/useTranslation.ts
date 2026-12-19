@@ -85,8 +85,7 @@ export function useTranslation() {
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: JSON.stringify(plainInput) }
-      ],
-      temperature: 0.3
+      ]
     }
     if (JSON_MODE_MODELS.has(model)) {
       requestBody.response_format = { type: 'json_object' }
@@ -104,7 +103,11 @@ export function useTranslation() {
     }
 
     const data = await response.json()
-    return JSON.parse(data.choices[0].message.content)
+    const content: string = data.choices[0].message.content
+    // Models without JSON mode may wrap the object in markdown fences or prose.
+    const start = content.indexOf('{')
+    const end = content.lastIndexOf('}')
+    return JSON.parse(start !== -1 && end > start ? content.slice(start, end + 1) : content)
   }
 
   const translateColumn = async (targetLang: string) => {
@@ -119,7 +122,7 @@ export function useTranslation() {
     translationInProgress.value = true
     translationCancelled.value = false
 
-    const CHUNK_SIZE = 50
+    const CHUNK_SIZE = 10
     for (let i = 0; i < rowsToTranslate.length; i += CHUNK_SIZE) {
       if (translationCancelled.value) break
       const chunk = rowsToTranslate.slice(i, i + CHUNK_SIZE)
