@@ -3,7 +3,7 @@
   "description": "Desktop app for editing i18n translation JSON files",
   "productName": "i18n Bonsai",
   "author": "Jost Muxfeldt",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",

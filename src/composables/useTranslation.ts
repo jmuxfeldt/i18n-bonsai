@@ -9,6 +9,31 @@ export const OPENAI_MODELS: { value: string; label: string }[] = JSON.parse(
 // Only these models support response_format: { type: 'json_object' }
 const JSON_MODE_MODELS = new Set(['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'])
 
+const OPENAI_URL = 'https://api.openai.com/v1/chat/completions'
+
+// fetch only rejects when no readable response arrives; WebKit just says "Load failed".
+// OpenAI's 401 has no CORS header, so a rejected API key ends up here too.
+async function fetchOpenAI(init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(OPENAI_URL, init)
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    throw new Error(`Could not reach OpenAI (${reason}). Possible causes: API key in Settings has stray spaces or is cut off; key was revoked; its project was deleted; connection, VPN, firewall or proxy problem. Keys: https://platform.openai.com/api-keys`)
+  }
+}
+
+// Unlike the chat endpoint, the model list sends a readable 401, so it can tell why a key was rejected.
+async function fetchKeyError(apiKey: string): Promise<string | undefined> {
+  try {
+    const response = await fetch('https://api.openai.com/v1/models', { headers: { Authorization: `Bearer ${apiKey}` } })
+    if (response.status !== 401) return
+    const data = await response.json()
+    return data.error?.message
+  } catch {
+    return
+  }
+}
+
 export function useTranslation() {
   const localprefs = useLocalprefs()
   const { tableData, locales } = useTranslationFiles()
@@ -16,6 +41,30 @@ export function useTranslation() {
   const translationInProgress = ref(false)
   const translationCancelled = ref(false)
   const translationProgress = ref({ current: 0, total: 0, locale: '' })
+
+  // Same endpoint and model as a real translation, so key, model and quota errors show up too.
+  const testConnection = async () => {
+    let response: Response
+    try {
+      response = await fetchOpenAI({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localprefs.chatGptApiKey}` },
+        body: JSON.stringify({
+          model: localprefs.translationModel,
+          messages: [{ role: 'user', content: 'Reply with OK.' }]
+        })
+      })
+    } catch (error) {
+      const keyError = await fetchKeyError(localprefs.chatGptApiKey)
+      if (keyError) throw new Error(`OpenAI rejected the API key: ${keyError}`)
+      throw error
+    }
+
+    if (!response.ok) {
+      const errorText = await response.text()
+      throw new Error(`API request failed: ${response.status} ${response.statusText} - ${errorText}`)
+    }
+  }
 
   const translate = async (key: string, targetLang: string, item: Record<string, string>) => {
     const primaryValue = item[localprefs.primaryLang]
@@ -27,7 +76,7 @@ export function useTranslation() {
       if (item.context) prompt += `\nContext: ${item.context}`
       prompt += `\nText: "${primaryValue}"\nTranslation:`
 
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      const response = await fetchOpenAI({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localprefs.chatGptApiKey}` },
         body: JSON.stringify({
@@ -91,7 +140,7 @@ export function useTranslation() {
       requestBody.response_format = { type: 'json_object' }
     }
 
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const response = await fetchOpenAI({
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localprefs.chatGptApiKey}` },
       body: JSON.stringify(requestBody)
@@ -163,6 +212,7 @@ export function useTranslation() {
     translationInProgress,
     translationCancelled,
     translationProgress,
+    testConnection,
     translate,
     translateColumn,
     retranslateRow,

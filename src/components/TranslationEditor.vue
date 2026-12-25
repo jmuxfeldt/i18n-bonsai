@@ -176,6 +176,14 @@
         .dialog-footer
           NButton(type="error" @click="translationCancelled = true") Cancel
 
+  NModal(:show="!!connectionError" @update:show="connectionError = ''")
+    NCard(style="width:400px" :bordered="false" size="small")
+      template(#header) Translation not possible
+      p.connection-error {{ connectionError }}
+      template(#footer)
+        .dialog-footer
+          NButton(type="primary" @click="connectionError = ''") Close
+
   NModal(v-model:show="showSaveConfirmDialog" :mask-closable="true" @keydown.enter="confirmSave")
     NCard(style="width:400px" :bordered="false" size="small")
       template(#header) Overwrite files?
@@ -395,6 +403,7 @@ const {
   translationInProgress,
   translationCancelled,
   translationProgress,
+  testConnection,
   translate,
   translateColumn,
   retranslateRow,
@@ -424,15 +433,34 @@ const requireApiKey = () => {
   return false
 }
 
-const guardedTranslateColumn = (locale: string) => {
-  if (requireApiKey()) translateColumn(locale)
+const connectionError = ref('')
+const checkConnection = async () => {
+  try {
+    await testConnection()
+    return true
+  } catch (error) {
+    console.error('Connection test failed:', error)
+    connectionError.value = error instanceof Error ? error.message : 'Connection test failed'
+    return false
+  }
+}
+
+let checkingColumn = false
+const guardedTranslateColumn = async (locale: string) => {
+  if (!requireApiKey() || checkingColumn) return
+  checkingColumn = true
+  try {
+    if (await checkConnection()) await translateColumn(locale)
+  } finally {
+    checkingColumn = false
+  }
 }
 const guardedRetranslateRow = async (item: TableRow) => {
   if (!requireApiKey()) return
   const k = item.key
   busyRows.value = new Set(busyRows.value).add(k)
   try {
-    await retranslateRow(item)
+    if (await checkConnection()) await retranslateRow(item)
   } finally {
     const s = new Set(busyRows.value)
     s.delete(k)
@@ -444,7 +472,7 @@ const guardedTranslate = async (key: string, locale: string, item: TableRow) => 
   const id = cellId(key, locale)
   busyCells.value = new Set(busyCells.value).add(id)
   try {
-    await translate(key, locale, item)
+    if (await checkConnection()) await translate(key, locale, item)
   } finally {
     const s = new Set(busyCells.value)
     s.delete(id)
@@ -792,6 +820,9 @@ const filteredTableData = computed(() => {
   display: flex
   justify-content: flex-end
   gap: 8px
+
+.connection-error
+  overflow-wrap: anywhere
 
 .error-text
   color: #B00020
